@@ -1,0 +1,1700 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Script 1 : Exploration du jeu de données</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="1_Exploration_files/libs/clipboard/clipboard.min.js"></script>
+<script src="1_Exploration_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="1_Exploration_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="1_Exploration_files/libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="1_Exploration_files/libs/quarto-html/popper.min.js"></script>
+<script src="1_Exploration_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="1_Exploration_files/libs/quarto-html/anchor.min.js"></script>
+<link href="1_Exploration_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="1_Exploration_files/libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="1_Exploration_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="1_Exploration_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="1_Exploration_files/libs/bootstrap/bootstrap-8ed5d6a2014b389ee35a53038c1fd1b4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+
+<script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="fullcontent quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Script 1 : Exploration du jeu de données</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<section id="présentation-du-jeu-de-données" class="level3">
+<h3 class="anchored" data-anchor-id="présentation-du-jeu-de-données">1. Présentation du jeu de données</h3>
+<p>Le jeu de données Polish Companies Bankruptcy (déposé sur le dépôt UCI par Sebastian Tomczak et Maciej Zięba) documente la santé financière de milliers de PME et entreprises industrielles polonaises observées entre 2000 et 2013.</p>
+<p>Durant cette période, la Pologne a traversé sa transition post-adhésion à l’Union européenne (2004) puis la contagion de la crise financière de 2008. Ce contexte macro-financier a soumis les entreprises à des chocs de liquidité, des tensions sur le crédit bancaire et des variations brutales de rentabilité.</p>
+<p>Les données sont fournies dans cinq fichiers ARFF (1year.arff à 5year.arff), chacun correspondant à un horizon prédictif distinct. Chaque ligne est une entreprise, les colonnes Attr1 à Attr64 sont des ratios financiers et la colonne class indique si l’entreprise a fait faillite (1) ou non (0).</p>
+<p>Dans un fichier ARFF, les lignes commençant par <span class="citation" data-cites="attribute">@attribute</span> décrivent les colonnes et <span class="citation" data-cites="data">@data</span> marque le début des observations. Le symbole ? représente une valeur manquante.</p>
+<p>Chaque observation représente une entreprise unique avec 64 ratios financiers continus (<span class="math inline">\(p = 64\)</span>) construits à partir du bilan et du compte de résultat, et une variable cible binaire :<span class="math display">\[Y_i \in \{0, 1\} \quad (0 = \text{entreprise saine}, \; 1 = \text{faillite})\]</span></p>
+</section>
+<section id="les-grandes-familles-de-variables-financières-incluses" class="level3">
+<h3 class="anchored" data-anchor-id="les-grandes-familles-de-variables-financières-incluses">2. Les grandes familles de variables financières incluses</h3>
+<p>Les 64 attributs (Attr1 à Attr64) couvrent toutes les dimensions du risque de crédit :</p>
+<ul>
+<li>Rentabilité opérationnelle et nette : Attr1 (ROA net), Attr7 (EBIT / Actif total), Attr11 (Marge brute / Actif), Attr22 (Résultat d’exploitation / Actif).</li>
+<li>Solvabilité et levier financier : Attr2 (Dettes totales / Actif total), Attr8 (Fonds propres / Dettes totales), Attr10 (Capitaux propres / Actif), Attr51 (Dettes court terme / Actif).</li>
+<li>Liquidité et trésorerie : Attr3 (Fonds de roulement / Actif), Attr4 (Ratio de liquidité générale), Attr46 (Ratio de liquidité réduite : <span class="math inline">\((\text{Actif circulant} - \text{Stocks}) / \text{Dettes court terme}\)</span>).</li>
+<li>Couverture des charges financières : Attr27 (Résultat d’exploitation / Frais financiers — Interest Coverage Ratio).</li>
+<li>Gestion et rotation des actifs : Attr9 (Chiffre d’affaires / Actif), Attr29 (<span class="math inline">\(\ln(\text{Actif total})\)</span> mesurant la taille de la firme).</li>
+</ul>
+</section>
+<section id="objectifs" class="level3">
+<h3 class="anchored" data-anchor-id="objectifs">3. Objectifs</h3>
+<p>L’objectif est de prédire la défaillance à partir du profil multidimensionnel des ratios comptables.</p>
+<p>Question de recherche générale (à affiner plus tard) : « Dans quelle mesure les méthodes non linéaires de ML surpassent-elles les méthodes linéaire classique pour anticiper la défaillance d’entreprise »</p>
+</section>
+<section id="imports-et-dictionnaire-des-variables-financières" class="level2">
+<h2 class="anchored" data-anchor-id="imports-et-dictionnaire-des-variables-financières">Imports et dictionnaire des variables financières</h2>
+<p>Ce dictionnaire traduit les 64 variables anonymes (Attr1…Attr64) en libellés financiers intelligibles (définition qui viennent de la documentation du site)</p>
+<div id="a16d57de" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-07T09:27:23.041468Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-07T09:27:23.041194Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-07T09:27:24.510814Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-07T09:27:24.510486Z&quot;}}" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.io <span class="im">import</span> arff</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Dictionnaire de traduction financière des 64 attributs (source : doc officielle UCI)</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>FEATURE_NAMES <span class="op">=</span> {</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr1"</span>: <span class="st">"Net_Profit_Total_Assets"</span>,</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr2"</span>: <span class="st">"Total_Liab_Total_Assets"</span>,</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr3"</span>: <span class="st">"Working_Capital_Total_Assets"</span>,</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr4"</span>: <span class="st">"Current_Ratio"</span>,</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr5"</span>: <span class="st">"Cash_Short_Sec_Total_Cost_Days"</span>,</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr6"</span>: <span class="st">"Retained_Earnings_Total_Assets"</span>,</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr7"</span>: <span class="st">"EBIT_Total_Assets"</span>,</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr8"</span>: <span class="st">"Book_Equity_Total_Liab"</span>,</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr9"</span>: <span class="st">"Sales_Total_Assets"</span>,</span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr10"</span>: <span class="st">"Equity_Total_Assets"</span>,</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr11"</span>: <span class="st">"Gross_Profit_Total_Assets"</span>,</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr12"</span>: <span class="st">"Gross_Profit_Short_Liab"</span>,</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr13"</span>: <span class="st">"Gross_Profit_Sales"</span>,</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr14"</span>: <span class="st">"Gross_Profit_Int_Total_Assets"</span>,</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr15"</span>: <span class="st">"Total_Liab_Cash_Flow_Days"</span>,</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr16"</span>: <span class="st">"Gross_Profit_Total_Liab"</span>,</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr17"</span>: <span class="st">"Total_Assets_Total_Liab"</span>,</span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr18"</span>: <span class="st">"Gross_Profit_Total_Assets_Alt"</span>,</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr19"</span>: <span class="st">"Gross_Profit_Sales_Alt"</span>,</span>
+<span id="cb1-29"><a href="#cb1-29" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr20"</span>: <span class="st">"Inventory_Sales_Days"</span>,</span>
+<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr21"</span>: <span class="st">"Sales_Growth"</span>,</span>
+<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr22"</span>: <span class="st">"Operating_Profit_Total_Assets"</span>,</span>
+<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr23"</span>: <span class="st">"Net_Profit_Sales"</span>,</span>
+<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr24"</span>: <span class="st">"Gross_Profit_3y_Total_Assets"</span>,</span>
+<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr25"</span>: <span class="st">"Equity_Share_Capital"</span>,</span>
+<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr26"</span>: <span class="st">"Net_Profit_Depr_Total_Liab"</span>,</span>
+<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr27"</span>: <span class="st">"Operating_Profit_Financial_Exp"</span>,</span>
+<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr28"</span>: <span class="st">"Working_Capital_Fixed_Assets"</span>,</span>
+<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr29"</span>: <span class="st">"Log_Total_Assets"</span>,</span>
+<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr30"</span>: <span class="st">"Liabilities_Sales"</span>,</span>
+<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr31"</span>: <span class="st">"Gross_Profit_Int_Sales"</span>,</span>
+<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr32"</span>: <span class="st">"Current_Liab_Cost_Sales_Days"</span>,</span>
+<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr33"</span>: <span class="st">"Operating_Expenses_Short_Liab"</span>,</span>
+<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr34"</span>: <span class="st">"Operating_Expenses_Total_Liab"</span>,</span>
+<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr35"</span>: <span class="st">"Profit_Sales_Total_Assets"</span>,</span>
+<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr36"</span>: <span class="st">"Total_Sales_Total_Assets"</span>,</span>
+<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr37"</span>: <span class="st">"Current_Assets_Inventory_Long_Liab"</span>,</span>
+<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr38"</span>: <span class="st">"Constant_Capital_Total_Assets"</span>,</span>
+<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr39"</span>: <span class="st">"Profit_Sales_Sales"</span>,</span>
+<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr40"</span>: <span class="st">"Quick_Ratio_Alt"</span>,</span>
+<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr41"</span>: <span class="st">"Total_Liab_Op_Profit_Days"</span>,</span>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr42"</span>: <span class="st">"Profit_Op_Sales"</span>,</span>
+<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr43"</span>: <span class="st">"Rotation_Receivables_Days"</span>,</span>
+<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr44"</span>: <span class="st">"Receivables_Inventory_Days"</span>,</span>
+<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr45"</span>: <span class="st">"Net_Profit_Inventory"</span>,</span>
+<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr46"</span>: <span class="st">"Quick_Ratio"</span>,</span>
+<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr47"</span>: <span class="st">"Inventory_Cost_Sales_Days"</span>,</span>
+<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr48"</span>: <span class="st">"EBITDA_Total_Assets"</span>,</span>
+<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr49"</span>: <span class="st">"EBITDA_Sales"</span>,</span>
+<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr50"</span>: <span class="st">"Current_Assets_Total_Liab"</span>,</span>
+<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr51"</span>: <span class="st">"Short_Liab_Total_Assets"</span>,</span>
+<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr52"</span>: <span class="st">"Short_Liab_Cost_Sales_Days"</span>,</span>
+<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr53"</span>: <span class="st">"Equity_Fixed_Assets"</span>,</span>
+<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr54"</span>: <span class="st">"Constant_Capital_Fixed_Assets"</span>,</span>
+<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr55"</span>: <span class="st">"Working_Capital"</span>,</span>
+<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr56"</span>: <span class="st">"Gross_Profit_Sales_Margin"</span>,</span>
+<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr57"</span>: <span class="st">"Current_Assets_Sales"</span>,</span>
+<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr58"</span>: <span class="st">"Total_Costs_Total_Sales"</span>,</span>
+<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr59"</span>: <span class="st">"Long_Liab_Equity"</span>,</span>
+<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr60"</span>: <span class="st">"Sales_Inventory"</span>,</span>
+<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr61"</span>: <span class="st">"Sales_Receivables"</span>,</span>
+<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr62"</span>: <span class="st">"Short_Liab_Sales_Days"</span>,</span>
+<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr63"</span>: <span class="st">"Sales_Short_Liab"</span>,</span>
+<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a>    <span class="st">"Attr64"</span>: <span class="st">"Sales_Fixed_Assets"</span>,</span>
+<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Chargement terminé. </span><span class="sc">{</span><span class="bu">len</span>(FEATURE_NAMES)<span class="sc">}</span><span class="ss"> variables financières répertoriées."</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Chargement terminé. 64 variables financières répertoriées.</code></pre>
+</div>
+</div>
+</section>
+<section id="fonction-de-chargement-des-fichiers-.arff" class="level2">
+<h2 class="anchored" data-anchor-id="fonction-de-chargement-des-fichiers-.arff">Fonction de chargement des fichiers .arff</h2>
+<p>Les fichiers ARFF contiennent souvent la cible sous forme de bytes (b’0’ ou b’1’). Cette fonction standardise le chargement et force la cible au format entier 0/1.</p>
+<div id="8759843a" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-07T09:27:24.512214Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-07T09:27:24.512071Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-07T09:27:24.515158Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-07T09:27:24.514870Z&quot;}}" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> load_arff_data(filepath):</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="co">"""Charge un fichier .arff UCI et le convertit en DataFrame propre."""</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    data, meta <span class="op">=</span> arff.loadarff(filepath)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    df <span class="op">=</span> pd.DataFrame(data)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Conversion de la variable cible binaire (class: b'0' ou b'1' -&gt; 0 ou 1)</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="st">"class"</span> <span class="kw">in</span> df.columns:</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> df[<span class="st">"class"</span>].dtype <span class="op">==</span> <span class="bu">object</span>:</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>            df[<span class="st">"class"</span>] <span class="op">=</span> df[<span class="st">"class"</span>].<span class="bu">str</span>.decode(<span class="st">"utf-8"</span>).astype(<span class="bu">int</span>)</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span>:</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>            df[<span class="st">"class"</span>] <span class="op">=</span> df[<span class="st">"class"</span>].astype(<span class="bu">int</span>)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Conversion des colonnes de ratios en float64</span></span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>    feature_cols <span class="op">=</span> [c <span class="cf">for</span> c <span class="kw">in</span> df.columns <span class="cf">if</span> c <span class="op">!=</span> <span class="st">"class"</span>]</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a>    df[feature_cols] <span class="op">=</span> df[feature_cols].astype(np.float64)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> df</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="comparaison-rapide-des-5-horizons-temporels" class="level2">
+<h2 class="anchored" data-anchor-id="comparaison-rapide-des-5-horizons-temporels">Comparaison rapide des 5 horizons temporels</h2>
+<p>Cette cellule parcourt les 5 fichiers, calcule le taux de faillite et le volume de valeurs manquantes, puis synthétise l’information dans un tableau.</p>
+<div id="0b749239" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-07T09:27:24.516382Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-07T09:27:24.516279Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-07T09:27:25.482060Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-07T09:27:25.481741Z&quot;}}" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>data_dir <span class="op">=</span> Path(<span class="st">"Data"</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>missing_files <span class="op">=</span> [<span class="ss">f"</span><span class="sc">{</span>year<span class="sc">}</span><span class="ss">year.arff"</span> <span class="cf">for</span> year <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">6</span>) <span class="cf">if</span> <span class="kw">not</span> (data_dir <span class="op">/</span> <span class="ss">f"</span><span class="sc">{</span>year<span class="sc">}</span><span class="ss">year.arff"</span>).is_file()]</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> missing_files:</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">raise</span> <span class="pp">FileNotFoundError</span>(<span class="ss">f"Fichiers de données introuvables dans </span><span class="sc">{</span>data_dir<span class="sc">}</span><span class="ss">: </span><span class="sc">{</span>missing_files<span class="sc">}</span><span class="ss">"</span>)</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>summary_rows <span class="op">=</span> []</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> year <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>, <span class="dv">6</span>):</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>    file_path <span class="op">=</span> data_dir <span class="op">/</span> <span class="ss">f"</span><span class="sc">{</span>year<span class="sc">}</span><span class="ss">year.arff"</span></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>    df_year <span class="op">=</span> load_arff_data(file_path)</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>    n_obs <span class="op">=</span> <span class="bu">len</span>(df_year)</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>    n_bankrupt <span class="op">=</span> (df_year[<span class="st">"class"</span>] <span class="op">==</span> <span class="dv">1</span>).<span class="bu">sum</span>()</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>    bankrupt_rate <span class="op">=</span> (n_bankrupt <span class="op">/</span> n_obs) <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>    missing_rate <span class="op">=</span> (</span>
+<span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a>        df_year.drop(columns<span class="op">=</span>[<span class="st">"class"</span>]).isna().<span class="bu">sum</span>().<span class="bu">sum</span>()</span>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a>        <span class="op">/</span> (n_obs <span class="op">*</span> (df_year.shape[<span class="dv">1</span>] <span class="op">-</span> <span class="dv">1</span>))</span>
+<span id="cb4-16"><a href="#cb4-16" aria-hidden="true" tabindex="-1"></a>    ) <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb4-17"><a href="#cb4-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-18"><a href="#cb4-18" aria-hidden="true" tabindex="-1"></a>    summary_rows.append(</span>
+<span id="cb4-19"><a href="#cb4-19" aria-hidden="true" tabindex="-1"></a>        {</span>
+<span id="cb4-20"><a href="#cb4-20" aria-hidden="true" tabindex="-1"></a>           <span class="st">"Horizon"</span>: <span class="ss">f"</span><span class="sc">{</span><span class="dv">6</span> <span class="op">-</span> year<span class="sc">}</span><span class="ss"> an(s)"</span>,</span>
+<span id="cb4-21"><a href="#cb4-21" aria-hidden="true" tabindex="-1"></a>            <span class="st">"Observations (N)"</span>: n_obs,</span>
+<span id="cb4-22"><a href="#cb4-22" aria-hidden="true" tabindex="-1"></a>            <span class="st">"Faillites (N=1)"</span>: n_bankrupt,</span>
+<span id="cb4-23"><a href="#cb4-23" aria-hidden="true" tabindex="-1"></a>            <span class="st">"Taux de faillite (%)"</span>: <span class="ss">f"</span><span class="sc">{</span>bankrupt_rate<span class="sc">:.2f}</span><span class="ss">%"</span>,</span>
+<span id="cb4-24"><a href="#cb4-24" aria-hidden="true" tabindex="-1"></a>            <span class="st">"Taux valeurs manquantes (%)"</span>: <span class="ss">f"</span><span class="sc">{</span>missing_rate<span class="sc">:.2f}</span><span class="ss">%"</span>,</span>
+<span id="cb4-25"><a href="#cb4-25" aria-hidden="true" tabindex="-1"></a>        }</span>
+<span id="cb4-26"><a href="#cb4-26" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb4-27"><a href="#cb4-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-28"><a href="#cb4-28" aria-hidden="true" tabindex="-1"></a>summary_df <span class="op">=</span> pd.DataFrame(summary_rows)</span>
+<span id="cb4-29"><a href="#cb4-29" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Synthèse des 5 jeux de données UCI Polish Bankruptcy :"</span>)</span>
+<span id="cb4-30"><a href="#cb4-30" aria-hidden="true" tabindex="-1"></a>summary_df</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Synthèse des 5 jeux de données UCI Polish Bankruptcy :</code></pre>
+</div>
+<div class="cell-output cell-output-display" data-execution_count="3">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Horizon</th>
+<th data-quarto-table-cell-role="th">Observations (N)</th>
+<th data-quarto-table-cell-role="th">Faillites (N=1)</th>
+<th data-quarto-table-cell-role="th">Taux de faillite (%)</th>
+<th data-quarto-table-cell-role="th">Taux valeurs manquantes (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0</th>
+<td>5 an(s)</td>
+<td>7027</td>
+<td>271</td>
+<td>3.86%</td>
+<td>1.30%</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">1</th>
+<td>4 an(s)</td>
+<td>10173</td>
+<td>400</td>
+<td>3.93%</td>
+<td>1.87%</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">2</th>
+<td>3 an(s)</td>
+<td>10503</td>
+<td>495</td>
+<td>4.71%</td>
+<td>1.47%</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">3</th>
+<td>2 an(s)</td>
+<td>9792</td>
+<td>515</td>
+<td>5.26%</td>
+<td>1.40%</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">4</th>
+<td>1 an(s)</td>
+<td>5910</td>
+<td>410</td>
+<td>6.94%</td>
+<td>1.23%</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="focus-sur-lhorizon-1-an-5year.arff-et-renommage-des-colonnes" class="level2">
+<h2 class="anchored" data-anchor-id="focus-sur-lhorizon-1-an-5year.arff-et-renommage-des-colonnes">Focus sur l’horizon 1 an (5year.arff) et renommage des colonnes</h2>
+<div id="008787e4" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-07T09:27:25.483418Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-07T09:27:25.483311Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-07T09:27:25.642774Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-07T09:27:25.642506Z&quot;}}" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>df1 <span class="op">=</span> load_arff_data(data_dir <span class="op">/</span> <span class="st">"5year.arff"</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Renommage explicite des 64 colonnes</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>df1_named <span class="op">=</span> df1.rename(columns<span class="op">=</span>FEATURE_NAMES)</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>    <span class="ss">f"Jeu '1 an' chargé : </span><span class="sc">{</span>df1_named<span class="sc">.</span>shape[<span class="dv">0</span>]<span class="sc">}</span><span class="ss"> entreprises, </span><span class="sc">{</span>df1_named<span class="sc">.</span>shape[<span class="dv">1</span>]<span class="op">-</span><span class="dv">1</span><span class="sc">}</span><span class="ss"> ratios financiers."</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="ss">f"Répartition de la cible :"</span>)</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>    df1_named[<span class="st">"class"</span>]</span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>    .value_counts(normalize<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    .rename({<span class="dv">0</span>: <span class="st">"Saines (0)"</span>, <span class="dv">1</span>: <span class="st">"Faillites (1)"</span>})</span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a><span class="co"># Inspection des valeurs manquantes les plus fréquentes</span></span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>missing_top10 <span class="op">=</span> (</span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>    df1_named.isna().<span class="bu">sum</span>().sort_values(ascending<span class="op">=</span><span class="va">False</span>).head(<span class="dv">10</span>) <span class="op">/</span> <span class="bu">len</span>(df1_named) <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"</span><span class="ch">\n</span><span class="st">Top 10 des ratios avec le plus de valeurs manquantes (en %) :"</span>)</span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(missing_top10.<span class="bu">round</span>(<span class="dv">2</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Jeu '1 an' chargé : 5910 entreprises, 64 ratios financiers.
+Répartition de la cible :
+class
+Saines (0)       0.930626
+Faillites (1)    0.069374
+Name: proportion, dtype: float64
+
+Top 10 des ratios avec le plus de valeurs manquantes (en %) :
+Current_Assets_Inventory_Long_Liab    43.11
+Operating_Profit_Financial_Exp         6.62
+Net_Profit_Inventory                   4.53
+Sales_Inventory                        4.53
+Gross_Profit_3y_Total_Assets           2.28
+Sales_Fixed_Assets                     1.81
+Equity_Fixed_Assets                    1.81
+Working_Capital_Fixed_Assets           1.81
+Constant_Capital_Fixed_Assets          1.81
+Sales_Growth                           1.74
+dtype: float64</code></pre>
+</div>
+</div>
+</section>
+<section id="visualisation-des-ratios-clés-et-détection-des-valeurs-extrêmes" class="level2">
+<h2 class="anchored" data-anchor-id="visualisation-des-ratios-clés-et-détection-des-valeurs-extrêmes">Visualisation des ratios clés et détection des valeurs extrêmes</h2>
+<p>Cette cellule trace la comparaison de deux ratios vitaux (Attr1 : Rentabilité nette et Attr2 : Ratio de levier) entre entreprises saines et défaillantes, en utilisant une winsorisation aux quantiles 1 % et 99 % pour neutraliser les divisions par zéro comptables.</p>
+<div id="de0f3235" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-12-07T09:27:25.644080Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-12-07T09:27:25.643988Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-12-07T09:27:26.227690Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-12-07T09:27:26.227368Z&quot;}}" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Sélection de variables clés pour comparaison</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>key_ratios <span class="op">=</span> [</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"Net_Profit_Total_Assets"</span>, <span class="st">"Rentabilité nette (ROA - Attr1)"</span>),</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"Total_Liab_Total_Assets"</span>, <span class="st">"Ratio de levier / Dette totale (Attr2)"</span>),</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"Working_Capital_Total_Assets"</span>, <span class="st">"Fonds de roulement / Actif (Attr3)"</span>),</span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>    (<span class="st">"Quick_Ratio"</span>, <span class="st">"Ratio de liquidité réduite (Attr46)"</span>),</span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>]</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-9"><a href="#cb8-9" aria-hidden="true" tabindex="-1"></a>fig, axes <span class="op">=</span> plt.subplots(<span class="dv">2</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">14</span>, <span class="dv">9</span>))</span>
+<span id="cb8-10"><a href="#cb8-10" aria-hidden="true" tabindex="-1"></a>axes <span class="op">=</span> axes.flatten()</span>
+<span id="cb8-11"><a href="#cb8-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-12"><a href="#cb8-12" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> idx, (col_name, label) <span class="kw">in</span> <span class="bu">enumerate</span>(key_ratios):</span>
+<span id="cb8-13"><a href="#cb8-13" aria-hidden="true" tabindex="-1"></a>    ax <span class="op">=</span> axes[idx]</span>
+<span id="cb8-14"><a href="#cb8-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-15"><a href="#cb8-15" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Troncature aux percentiles [1%, 99%] pour l'affichage visuel</span></span>
+<span id="cb8-16"><a href="#cb8-16" aria-hidden="true" tabindex="-1"></a>    q_low <span class="op">=</span> df1_named[col_name].quantile(<span class="fl">0.01</span>)</span>
+<span id="cb8-17"><a href="#cb8-17" aria-hidden="true" tabindex="-1"></a>    q_high <span class="op">=</span> df1_named[col_name].quantile(<span class="fl">0.99</span>)</span>
+<span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>    sub_df <span class="op">=</span> df1_named[(df1_named[col_name] <span class="op">&gt;=</span> q_low) <span class="op">&amp;</span> (df1_named[col_name] <span class="op">&lt;=</span> q_high)]</span>
+<span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>    sns.kdeplot(</span>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>        data<span class="op">=</span>sub_df,</span>
+<span id="cb8-22"><a href="#cb8-22" aria-hidden="true" tabindex="-1"></a>        x<span class="op">=</span>col_name,</span>
+<span id="cb8-23"><a href="#cb8-23" aria-hidden="true" tabindex="-1"></a>        hue<span class="op">=</span><span class="st">"class"</span>,</span>
+<span id="cb8-24"><a href="#cb8-24" aria-hidden="true" tabindex="-1"></a>        common_norm<span class="op">=</span><span class="va">False</span>,</span>
+<span id="cb8-25"><a href="#cb8-25" aria-hidden="true" tabindex="-1"></a>        palette<span class="op">=</span>{<span class="dv">0</span>: <span class="st">"steelblue"</span>, <span class="dv">1</span>: <span class="st">"firebrick"</span>},</span>
+<span id="cb8-26"><a href="#cb8-26" aria-hidden="true" tabindex="-1"></a>        fill<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb8-27"><a href="#cb8-27" aria-hidden="true" tabindex="-1"></a>        alpha<span class="op">=</span><span class="fl">0.35</span>,</span>
+<span id="cb8-28"><a href="#cb8-28" aria-hidden="true" tabindex="-1"></a>        ax<span class="op">=</span>ax,</span>
+<span id="cb8-29"><a href="#cb8-29" aria-hidden="true" tabindex="-1"></a>    )</span>
+<span id="cb8-30"><a href="#cb8-30" aria-hidden="true" tabindex="-1"></a>    ax.set_title(label, fontsize<span class="op">=</span><span class="dv">11</span>, fontweight<span class="op">=</span><span class="st">"bold"</span>)</span>
+<span id="cb8-31"><a href="#cb8-31" aria-hidden="true" tabindex="-1"></a>    ax.set_xlabel(<span class="st">"Valeur du ratio"</span>)</span>
+<span id="cb8-32"><a href="#cb8-32" aria-hidden="true" tabindex="-1"></a>    ax.legend(labels<span class="op">=</span>[<span class="st">"Faillite"</span>, <span class="st">"Saine"</span>], loc<span class="op">=</span><span class="st">"upper right"</span>)</span>
+<span id="cb8-33"><a href="#cb8-33" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-34"><a href="#cb8-34" aria-hidden="true" tabindex="-1"></a>plt.tight_layout()</span>
+<span id="cb8-35"><a href="#cb8-35" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="1_Exploration_files/figure-html/cell-6-output-1.png" class="img-fluid figure-img"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="data-preprocessing-je-isaure-reprend-la-partie-de-margot-à-partir-dici" class="level1">
+<h1>2. Data preprocessing (Je (Isaure) reprend la partie de Margot à partir d’ici)</h1>
+<section id="on-commence-par-vérifier-les-doublons" class="level2">
+<h2 class="anchored" data-anchor-id="on-commence-par-vérifier-les-doublons">2.1. On commence par vérifier les doublons</h2>
+<div id="ed9d3333" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> df1_named.copy()</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Dimensions de la base :"</span>, df.shape)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Nombre de doublons :"</span>, df.duplicated().<span class="bu">sum</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Dimensions de la base : (5910, 65)
+Nombre de doublons : 60</code></pre>
+</div>
+</div>
+<div id="c8eac6df" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>df[df.duplicated(keep<span class="op">=</span><span class="va">False</span>)].head(<span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="7">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">Net_Profit_Total_Assets</th>
+<th data-quarto-table-cell-role="th">Total_Liab_Total_Assets</th>
+<th data-quarto-table-cell-role="th">Working_Capital_Total_Assets</th>
+<th data-quarto-table-cell-role="th">Current_Ratio</th>
+<th data-quarto-table-cell-role="th">Cash_Short_Sec_Total_Cost_Days</th>
+<th data-quarto-table-cell-role="th">Retained_Earnings_Total_Assets</th>
+<th data-quarto-table-cell-role="th">EBIT_Total_Assets</th>
+<th data-quarto-table-cell-role="th">Book_Equity_Total_Liab</th>
+<th data-quarto-table-cell-role="th">Sales_Total_Assets</th>
+<th data-quarto-table-cell-role="th">Equity_Total_Assets</th>
+<th data-quarto-table-cell-role="th">...</th>
+<th data-quarto-table-cell-role="th">Gross_Profit_Sales_Margin</th>
+<th data-quarto-table-cell-role="th">Current_Assets_Sales</th>
+<th data-quarto-table-cell-role="th">Total_Costs_Total_Sales</th>
+<th data-quarto-table-cell-role="th">Long_Liab_Equity</th>
+<th data-quarto-table-cell-role="th">Sales_Inventory</th>
+<th data-quarto-table-cell-role="th">Sales_Receivables</th>
+<th data-quarto-table-cell-role="th">Short_Liab_Sales_Days</th>
+<th data-quarto-table-cell-role="th">Sales_Short_Liab</th>
+<th data-quarto-table-cell-role="th">Sales_Fixed_Assets</th>
+<th data-quarto-table-cell-role="th">class</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">102</th>
+<td>0.174410</td>
+<td>0.253050</td>
+<td>0.494680</td>
+<td>3.6883</td>
+<td>86.14400</td>
+<td>0.418790</td>
+<td>0.219380</td>
+<td>2.814600</td>
+<td>1.16100</td>
+<td>0.712230</td>
+<td>...</td>
+<td>0.138670</td>
+<td>0.244880</td>
+<td>0.86133</td>
+<td>0.096938</td>
+<td>8.4373</td>
+<td>3.9381</td>
+<td>47.262</td>
+<td>7.7229</td>
+<td>4.4228</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">103</th>
+<td>0.174410</td>
+<td>0.253050</td>
+<td>0.494680</td>
+<td>3.6883</td>
+<td>86.14400</td>
+<td>0.418790</td>
+<td>0.219380</td>
+<td>2.814600</td>
+<td>1.16100</td>
+<td>0.712230</td>
+<td>...</td>
+<td>0.138670</td>
+<td>0.244880</td>
+<td>0.86133</td>
+<td>0.096938</td>
+<td>8.4373</td>
+<td>3.9381</td>
+<td>47.262</td>
+<td>7.7229</td>
+<td>4.4228</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">319</th>
+<td>-0.122210</td>
+<td>0.980110</td>
+<td>0.082083</td>
+<td>1.1265</td>
+<td>-7.81270</td>
+<td>-0.306010</td>
+<td>-0.102520</td>
+<td>0.015187</td>
+<td>0.96415</td>
+<td>0.014885</td>
+<td>...</td>
+<td>-0.037185</td>
+<td>-8.210400</td>
+<td>1.03720</td>
+<td>22.260000</td>
+<td>16.9230</td>
+<td>3.3988</td>
+<td>116.450</td>
+<td>3.1343</td>
+<td>7.5552</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">320</th>
+<td>-0.122210</td>
+<td>0.980110</td>
+<td>0.082083</td>
+<td>1.1265</td>
+<td>-7.81270</td>
+<td>-0.306010</td>
+<td>-0.102520</td>
+<td>0.015187</td>
+<td>0.96415</td>
+<td>0.014885</td>
+<td>...</td>
+<td>-0.037185</td>
+<td>-8.210400</td>
+<td>1.03720</td>
+<td>22.260000</td>
+<td>16.9230</td>
+<td>3.3988</td>
+<td>116.450</td>
+<td>3.1343</td>
+<td>7.5552</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">366</th>
+<td>0.527900</td>
+<td>0.377340</td>
+<td>0.517500</td>
+<td>2.4936</td>
+<td>79.87700</td>
+<td>0.000000</td>
+<td>0.527900</td>
+<td>1.650100</td>
+<td>1.55930</td>
+<td>0.622660</td>
+<td>...</td>
+<td>0.137570</td>
+<td>0.847820</td>
+<td>0.86847</td>
+<td>0.000000</td>
+<td>6.8745</td>
+<td>9.5438</td>
+<td>81.108</td>
+<td>4.5002</td>
+<td>11.4650</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">410</th>
+<td>0.059905</td>
+<td>0.136320</td>
+<td>0.184740</td>
+<td>2.3747</td>
+<td>0.17533</td>
+<td>0.242290</td>
+<td>0.074955</td>
+<td>5.164700</td>
+<td>1.10900</td>
+<td>0.704070</td>
+<td>...</td>
+<td>0.098265</td>
+<td>0.085083</td>
+<td>0.90173</td>
+<td>0.002754</td>
+<td>9.0463</td>
+<td>7.0221</td>
+<td>55.945</td>
+<td>6.5242</td>
+<td>1.2877</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">463</th>
+<td>0.000266</td>
+<td>0.650370</td>
+<td>0.063386</td>
+<td>1.1493</td>
+<td>-14.47500</td>
+<td>0.006137</td>
+<td>0.002881</td>
+<td>0.504290</td>
+<td>1.03920</td>
+<td>0.327980</td>
+<td>...</td>
+<td>0.037686</td>
+<td>0.000812</td>
+<td>0.96231</td>
+<td>0.688560</td>
+<td>25.0940</td>
+<td>4.9929</td>
+<td>95.664</td>
+<td>3.8154</td>
+<td>3.1632</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">474</th>
+<td>0.080963</td>
+<td>0.429560</td>
+<td>0.124900</td>
+<td>1.6840</td>
+<td>-6.08790</td>
+<td>0.431180</td>
+<td>0.101440</td>
+<td>1.328000</td>
+<td>0.73535</td>
+<td>0.570440</td>
+<td>...</td>
+<td>0.249190</td>
+<td>0.000000</td>
+<td>0.76366</td>
+<td>0.432930</td>
+<td>6.3624</td>
+<td>4.2257</td>
+<td>90.637</td>
+<td>4.0271</td>
+<td>1.0619</td>
+<td>0</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">475</th>
+<td>0.080963</td>
+<td>0.429560</td>
+<td>0.124900</td>
+<td>1.6840</td>
+<td>-6.08790</td>
+<td>0.431180</td>
+<td>0.101440</td>
+<td>1.328000</td>
+<td>0.73535</td>
+<td>0.570440</td>
+<td>...</td>
+<td>0.249190</td>
+<td>0.000000</td>
+<td>0.76366</td>
+<td>0.432930</td>
+<td>6.3624</td>
+<td>4.2257</td>
+<td>90.637</td>
+<td>4.0271</td>
+<td>1.0619</td>
+<td>0</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">484</th>
+<td>0.118140</td>
+<td>0.068266</td>
+<td>0.638710</td>
+<td>10.3560</td>
+<td>230.86000</td>
+<td>0.279580</td>
+<td>0.146840</td>
+<td>13.119000</td>
+<td>1.14160</td>
+<td>0.895590</td>
+<td>...</td>
+<td>0.124030</td>
+<td>0.131910</td>
+<td>0.87597</td>
+<td>0.000000</td>
+<td>13.9230</td>
+<td>7.2895</td>
+<td>26.994</td>
+<td>13.5210</td>
+<td>3.1501</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+
+<p>10 rows × 65 columns</p>
+</div>
+</div>
+</div>
+<div id="37656cb3" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>df[df.duplicated()][<span class="st">"class"</span>].value_counts()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="8">
+<pre><code>class
+0    58
+1     2
+Name: count, dtype: int64</code></pre>
+</div>
+</div>
+<section id="après-avoir-vu-que-les-doublons-ne-suivaient-pas-un-pattern-particulier-on-les-supprime-juste" class="level3">
+<h3 class="anchored" data-anchor-id="après-avoir-vu-que-les-doublons-ne-suivaient-pas-un-pattern-particulier-on-les-supprime-juste">après avoir vu que les doublons ne suivaient pas un pattern particulier, on les supprime juste</h3>
+<div id="9c44d49f" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>df <span class="op">=</span> df.drop_duplicates()</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Dimensions après suppression :"</span>, df.shape)</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Nombre de doublons :"</span>, df.duplicated().<span class="bu">sum</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Dimensions après suppression : (5850, 65)
+Nombre de doublons : 0</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="maintenant-on-passe-à-la-vérification-des-valeurs-infinies-ou-des-pbs-de-divisons-0-par-ex-pour-les-ratios" class="level2">
+<h2 class="anchored" data-anchor-id="maintenant-on-passe-à-la-vérification-des-valeurs-infinies-ou-des-pbs-de-divisons-0-par-ex-pour-les-ratios">2.2. Maintenant on passe à la vérification des valeurs infinies (ou des pbs de divisons 0 par ex pour les ratios)</h2>
+<div id="0cd5be0f" class="cell" data-execution_count="10">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Nombre de valeurs infinies :"</span>, np.isinf(df).<span class="bu">sum</span>().<span class="bu">sum</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Nombre de valeurs infinies : 0</code></pre>
+</div>
+</div>
+</section>
+<section id="vérification-des-valeurs-manquantes" class="level2">
+<h2 class="anchored" data-anchor-id="vérification-des-valeurs-manquantes">2.3. Vérification des valeurs manquantes</h2>
+<div id="cd675e87" class="cell" data-execution_count="11">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Pourcentage de valeurs manquantes par variable</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>missing <span class="op">=</span> df.isna().mean() <span class="op">*</span> <span class="dv">100</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a>missing[missing <span class="op">&gt;</span> <span class="dv">0</span>].sort_values(ascending<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="11">
+<pre><code>Current_Assets_Inventory_Long_Liab    43.162393
+Operating_Profit_Financial_Exp         6.666667
+Sales_Inventory                        4.547009
+Net_Profit_Inventory                   4.547009
+Gross_Profit_3y_Total_Assets           2.307692
+Working_Capital_Fixed_Assets           1.811966
+Sales_Fixed_Assets                     1.811966
+Equity_Fixed_Assets                    1.811966
+Constant_Capital_Fixed_Assets          1.811966
+Sales_Growth                           1.760684
+Total_Liab_Op_Profit_Days              1.435897
+Current_Liab_Cost_Sales_Days           0.786325
+Short_Liab_Cost_Sales_Days             0.615385
+Inventory_Cost_Sales_Days              0.598291
+Operating_Expenses_Short_Liab          0.358974
+Gross_Profit_Short_Liab                0.358974
+Current_Ratio                          0.358974
+Sales_Short_Liab                       0.358974
+Quick_Ratio                            0.358974
+Quick_Ratio_Alt                        0.358974
+Current_Assets_Total_Liab              0.307692
+Net_Profit_Depr_Total_Liab             0.307692
+Gross_Profit_Total_Liab                0.307692
+Total_Assets_Total_Liab                0.307692
+Operating_Expenses_Total_Liab          0.307692
+Book_Equity_Total_Liab                 0.307692
+Sales_Receivables                      0.256410
+Cash_Short_Sec_Total_Cost_Days         0.188034
+Total_Liab_Cash_Flow_Days              0.102564
+Working_Capital_Total_Assets           0.051282
+Net_Profit_Total_Assets                0.051282
+EBIT_Total_Assets                      0.051282
+Gross_Profit_Int_Total_Assets          0.051282
+Constant_Capital_Total_Assets          0.051282
+Gross_Profit_Total_Assets_Alt          0.051282
+Gross_Profit_Total_Assets              0.051282
+Equity_Total_Assets                    0.051282
+Total_Liab_Total_Assets                0.051282
+Retained_Earnings_Total_Assets         0.051282
+Equity_Share_Capital                   0.051282
+Operating_Profit_Total_Assets          0.051282
+Short_Liab_Total_Assets                0.051282
+Total_Sales_Total_Assets               0.051282
+Profit_Sales_Total_Assets              0.051282
+Log_Total_Assets                       0.051282
+Long_Liab_Equity                       0.051282
+EBITDA_Total_Assets                    0.051282
+Current_Assets_Sales                   0.051282
+Sales_Total_Assets                     0.017094
+dtype: float64</code></pre>
+</div>
+</div>
+<section id="on-voit-quune-variable-se-distingue-des-autres-current_assts_inventory_long_liab-qui-a-43.1-de-valeurs-manquantes" class="level3">
+<h3 class="anchored" data-anchor-id="on-voit-quune-variable-se-distingue-des-autres-current_assts_inventory_long_liab-qui-a-43.1-de-valeurs-manquantes">On voit qu’une variable se distingue +++ des autres : current_assts_inventory_long_liab qui a 43.1% de valeurs manquantes</h3>
+<div id="fc7babdd" class="cell" data-execution_count="12">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Nombre et proportion de lignes avec au moins une valeur manquante</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.isna().<span class="bu">any</span>(axis<span class="op">=</span><span class="dv">1</span>).<span class="bu">sum</span>())</span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df.isna().<span class="bu">any</span>(axis<span class="op">=</span><span class="dv">1</span>).mean() <span class="op">*</span> <span class="dv">100</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>2855
+48.8034188034188</code></pre>
+</div>
+</div>
+</section>
+<section id="observations-ie-48.8-possèdent-au-moins-une-valeur-manquante-donc-si-on-supprime-ces-observations-on-risque-de-perdre-quasiment-la-moitié-de-la-base" class="level3">
+<h3 class="anchored" data-anchor-id="observations-ie-48.8-possèdent-au-moins-une-valeur-manquante-donc-si-on-supprime-ces-observations-on-risque-de-perdre-quasiment-la-moitié-de-la-base">2 855 observations, ie 48.8% possèdent au moins une valeur manquante, donc si on supprime ces observations, on risque de perdre quasiment la moitié de la base</h3>
+<div id="24a94206" class="cell" data-execution_count="13">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>df_temp <span class="op">=</span> df.drop(columns<span class="op">=</span>[<span class="st">"Current_Assets_Inventory_Long_Liab"</span>])</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df_temp.isna().<span class="bu">any</span>(axis<span class="op">=</span><span class="dv">1</span>).<span class="bu">sum</span>())</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(df_temp.isna().<span class="bu">any</span>(axis<span class="op">=</span><span class="dv">1</span>).mean() <span class="op">*</span> <span class="dv">100</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>908
+15.521367521367521</code></pre>
+</div>
+</div>
+</section>
+<section id="on-voit-que-si-on-supprime-la-variable-problématique-maintenant-seulement-15.5-des-obs.-ont-au-moins-1-valeur-manquante" class="level3">
+<h3 class="anchored" data-anchor-id="on-voit-que-si-on-supprime-la-variable-problématique-maintenant-seulement-15.5-des-obs.-ont-au-moins-1-valeur-manquante">On voit que si on supprime la variable problématique, maintenant seulement 15.5% des obs. ont au moins 1 valeur manquante</h3>
+</section>
+</section>
+<section id="séparation-de-x-et-y" class="level2">
+<h2 class="anchored" data-anchor-id="séparation-de-x-et-y">2.4. Séparation de X et y</h2>
+<div id="c48c8253" class="cell" data-execution_count="14">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>X <span class="op">=</span> df.drop(columns<span class="op">=</span>[<span class="st">"class"</span>]) <span class="co"># les variables explicatives</span></span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>y <span class="op">=</span> df[<span class="st">"class"</span>] <span class="co">#la variable qu'on veut prédire</span></span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(X.shape)</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(y.shape)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>(5850, 64)
+(5850,)</code></pre>
+</div>
+</div>
+</section>
+<section id="séparation-des-données-dentraînement-et-de-test" class="level2">
+<h2 class="anchored" data-anchor-id="séparation-des-données-dentraînement-et-de-test">2.5. Séparation des données d’entraînement et de test</h2>
+<div id="256f2a92" class="cell" data-execution_count="15">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.model_selection <span class="im">import</span> train_test_split</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>X_train, X_test, y_train, y_test <span class="op">=</span> train_test_split(</span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a>    X, y, test_size<span class="op">=</span><span class="fl">0.2</span>, random_state<span class="op">=</span><span class="dv">42</span>, stratify<span class="op">=</span>y</span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="a305210a" class="cell" data-execution_count="16">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Train :"</span>, X_train.shape)</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Test :"</span>, X_test.shape)</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(y_train.value_counts(normalize<span class="op">=</span><span class="va">True</span>))</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(y_test.value_counts(normalize<span class="op">=</span><span class="va">True</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>Train : (4680, 64)
+Test : (1170, 64)
+class
+0    0.930342
+1    0.069658
+Name: proportion, dtype: float64
+class
+0    0.929915
+1    0.070085
+Name: proportion, dtype: float64</code></pre>
+</div>
+</div>
+<section id="on-voit-quon-a-bien-la-même-stratification-entre-le-training-et-test-set" class="level3">
+<h3 class="anchored" data-anchor-id="on-voit-quon-a-bien-la-même-stratification-entre-le-training-et-test-set">on voit qu’on a bien la même “stratification” entre le training et test set</h3>
+</section>
+</section>
+<section id="traitement-des-valeurs-manquantes" class="level2">
+<h2 class="anchored" data-anchor-id="traitement-des-valeurs-manquantes">2.6. Traitement des valeurs manquantes</h2>
+<div id="ec8cb0e7" class="cell" data-execution_count="17">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>variable <span class="op">=</span> <span class="st">"Current_Assets_Inventory_Long_Liab"</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Valeurs manquantes selon la classe</span></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>X_train[variable].isna().groupby(y_train).mean() <span class="op">*</span> <span class="dv">100</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="17">
+<pre><code>class
+0    42.145154
+1    50.613497
+Name: Current_Assets_Inventory_Long_Liab, dtype: float64</code></pre>
+</div>
+</div>
+<section id="on-supprime-la-var-problématique-du-training-et-test-dataset-var.-non-essentielle-dans-les-prédicteurs-car-nous-disposons-de-pléthore-dautres-ratios-tout-aussi-pertinents." class="level3">
+<h3 class="anchored" data-anchor-id="on-supprime-la-var-problématique-du-training-et-test-dataset-var.-non-essentielle-dans-les-prédicteurs-car-nous-disposons-de-pléthore-dautres-ratios-tout-aussi-pertinents.">On supprime la var problématique du training et test dataset –&gt; var. non essentielle dans les prédicteurs, car nous disposons de pléthore d’autres ratios tout aussi pertinents.</h3>
+<div id="4025aaaa" class="cell" data-execution_count="18">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Suppression de la variable avec trop de valeurs manquantes</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>X_train <span class="op">=</span> X_train.drop(columns<span class="op">=</span>[<span class="st">"Current_Assets_Inventory_Long_Liab"</span>])</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>X_test <span class="op">=</span> X_test.drop(columns<span class="op">=</span>[<span class="st">"Current_Assets_Inventory_Long_Liab"</span>])</span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(X_train.shape)</span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(X_test.shape)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>(4680, 63)
+(1170, 63)</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="analyse-des-valeurs-extrêmes" class="level2">
+<h2 class="anchored" data-anchor-id="analyse-des-valeurs-extrêmes">2.7. Analyse des valeurs extrêmes</h2>
+<div id="d25ee32d" class="cell" data-execution_count="21">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>X_train.describe(percentiles<span class="op">=</span>[<span class="fl">0.01</span>, <span class="fl">0.25</span>, <span class="fl">0.5</span>, <span class="fl">0.75</span>, <span class="fl">0.99</span>]).T</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="21">
+<div>
+
+
+<table class="dataframe caption-top table table-sm table-striped small" data-border="1">
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">count</th>
+<th data-quarto-table-cell-role="th">mean</th>
+<th data-quarto-table-cell-role="th">std</th>
+<th data-quarto-table-cell-role="th">min</th>
+<th data-quarto-table-cell-role="th">1%</th>
+<th data-quarto-table-cell-role="th">25%</th>
+<th data-quarto-table-cell-role="th">50%</th>
+<th data-quarto-table-cell-role="th">75%</th>
+<th data-quarto-table-cell-role="th">99%</th>
+<th data-quarto-table-cell-role="th">max</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Net_Profit_Total_Assets</th>
+<td>4678.0</td>
+<td>-0.043186</td>
+<td>6.925146</td>
+<td>-4.638900e+02</td>
+<td>-0.642831</td>
+<td>0.003963</td>
+<td>0.046989</td>
+<td>0.116285</td>
+<td>0.530543</td>
+<td>87.459</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Total_Liab_Total_Assets</th>
+<td>4678.0</td>
+<td>0.453350</td>
+<td>6.458134</td>
+<td>-4.308700e+02</td>
+<td>0.016787</td>
+<td>0.256358</td>
+<td>0.450655</td>
+<td>0.665013</td>
+<td>2.163158</td>
+<td>72.416</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Working_Capital_Total_Assets</th>
+<td>4678.0</td>
+<td>0.185928</td>
+<td>1.302734</td>
+<td>-7.206700e+01</td>
+<td>-1.179990</td>
+<td>0.044479</td>
+<td>0.219180</td>
+<td>0.416180</td>
+<td>0.907545</td>
+<td>28.336</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Current_Ratio</th>
+<td>4665.0</td>
+<td>5.434158</td>
+<td>102.703310</td>
+<td>0.000000e+00</td>
+<td>0.204130</td>
+<td>1.092900</td>
+<td>1.642300</td>
+<td>2.950700</td>
+<td>30.155560</td>
+<td>6845.800</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Cash_Short_Sec_Total_Cost_Days</th>
+<td>4671.0</td>
+<td>16.935382</td>
+<td>24188.037646</td>
+<td>-1.076400e+06</td>
+<td>-640.406000</td>
+<td>-43.886000</td>
+<td>0.096910</td>
+<td>48.186500</td>
+<td>769.538000</td>
+<td>1250100.000</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">...</th>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+<td>...</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Sales_Inventory</th>
+<td>4471.0</td>
+<td>1130.792554</td>
+<td>72067.239773</td>
+<td>3.676300e-02</td>
+<td>1.341960</td>
+<td>5.251500</td>
+<td>9.001600</td>
+<td>17.295500</td>
+<td>583.446000</td>
+<td>4818700.000</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Sales_Receivables</th>
+<td>4670.0</td>
+<td>10.899454</td>
+<td>40.942780</td>
+<td>9.009000e-03</td>
+<td>0.934801</td>
+<td>4.326775</td>
+<td>6.240800</td>
+<td>9.372425</td>
+<td>71.662120</td>
+<td>1308.500</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Short_Liab_Sales_Days</th>
+<td>4680.0</td>
+<td>158.746492</td>
+<td>1983.158268</td>
+<td>0.000000e+00</td>
+<td>5.365333</td>
+<td>44.628500</td>
+<td>73.552000</td>
+<td>119.025000</td>
+<td>737.269500</td>
+<td>127450.000</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Sales_Short_Liab</th>
+<td>4665.0</td>
+<td>9.727225</td>
+<td>115.733090</td>
+<td>0.000000e+00</td>
+<td>0.485746</td>
+<td>3.060300</td>
+<td>4.948600</td>
+<td>8.120600</td>
+<td>48.667120</td>
+<td>7641.300</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Sales_Fixed_Assets</th>
+<td>4595.0</td>
+<td>76.620858</td>
+<td>2415.560900</td>
+<td>0.000000e+00</td>
+<td>0.182023</td>
+<td>2.144600</td>
+<td>4.077200</td>
+<td>9.233000</td>
+<td>423.373800</td>
+<td>158180.000</td>
+</tr>
+</tbody>
+</table>
+
+<p>63 rows × 10 columns</p>
+</div>
+</div>
+</div>
+<section id="on-remarque-que-les-distribu-sont-très-asymétriques-et-valeurs-extrêmes-pour-linstant-on-ne-les-modifie-pas-à-voir-ensuite-pour-chaque-valeur-pck-random-forest-et-xgboost-sont-peu-sensibles-mais-pour-regression-logisitque-ça-peut-ê-embêtant." class="level3">
+<h3 class="anchored" data-anchor-id="on-remarque-que-les-distribu-sont-très-asymétriques-et-valeurs-extrêmes-pour-linstant-on-ne-les-modifie-pas-à-voir-ensuite-pour-chaque-valeur-pck-random-forest-et-xgboost-sont-peu-sensibles-mais-pour-regression-logisitque-ça-peut-ê-embêtant.">On remarque que les distribu° sont très asymétriques et +++ valeurs extrêmes –&gt; pour l’instant on ne les modifie pas, à voir ensuite pour chaque valeur pck random forest et XGboost sont peu sensibles, mais pour regression logisitque ça peut ê embêtant.</h3>
+</section>
+</section>
+<section id="imputation-des-valeurs-manquantes" class="level2">
+<h2 class="anchored" data-anchor-id="imputation-des-valeurs-manquantes">2.8. Imputation des valeurs manquantes</h2>
+<div id="248e5340" class="cell" data-execution_count="22">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb34"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.impute <span class="im">import</span> SimpleImputer</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>imputer <span class="op">=</span> SimpleImputer(strategy<span class="op">=</span><span class="st">"median"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<section id="imputation-par-la-méidane-cohérent-avec-les-distribu-observées-précédemment" class="level3">
+<h3 class="anchored" data-anchor-id="imputation-par-la-méidane-cohérent-avec-les-distribu-observées-précédemment">imputation par la méidane –&gt; cohérent avec les distribu° observées précédemment</h3>
+</section>
+</section>
+<section id="gestion-du-déséquilibre-des-classes" class="level2">
+<h2 class="anchored" data-anchor-id="gestion-du-déséquilibre-des-classes">2.9. Gestion du déséquilibre des classes</h2>
+<div id="e6d6c8f2" class="cell" data-execution_count="23">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb35"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Répartition des classes dans le train set</span></span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(y_train.value_counts())</span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Ratio entre les deux classes</span></span>
+<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a>ratio <span class="op">=</span> (y_train <span class="op">==</span> <span class="dv">0</span>).<span class="bu">sum</span>() <span class="op">/</span> (y_train <span class="op">==</span> <span class="dv">1</span>).<span class="bu">sum</span>()</span>
+<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb35-7"><a href="#cb35-7" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Ratio :"</span>, ratio)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>class
+0    4354
+1     326
+Name: count, dtype: int64
+Ratio : 13.355828220858896</code></pre>
+</div>
+</div>
+<section id="on-remarque-quil-y-a-326-entreprises-défaillantes-pour-4354-non-défaillantes-soit-environ-13-entreprises-non-défaillantes-pour-une-entreprise-défaillante" class="level3">
+<h3 class="anchored" data-anchor-id="on-remarque-quil-y-a-326-entreprises-défaillantes-pour-4354-non-défaillantes-soit-environ-13-entreprises-non-défaillantes-pour-une-entreprise-défaillante">On remarque qu’il y a 326 entreprises défaillantes pour 4354 non défaillantes soit environ 13 entreprises non défaillantes pour une entreprise défaillante</h3>
+<div id="c5156f64" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb37"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a><span class="co">## 2.10. Métriques d'évaluation</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<div id="419453e0" class="cell" data-execution_count="24">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.metrics <span class="im">import</span> accuracy_score, precision_score, recall_score</span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.metrics <span class="im">import</span> f1_score, roc_auc_score, average_precision_score</span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.metrics <span class="im">import</span> confusion_matrix</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="petit-rappel" class="level3">
+<h3 class="anchored" data-anchor-id="petit-rappel">petit rappel :</h3>
+<ul>
+<li>accuracy : propor° totale de bonnes prédic° –&gt; mais peut ê trompeur dans notre cas, car les classes sont +++ déséquilibrées</li>
+<li>précis° : parmi les entreprises que le modèle identifie comme susceptibles de faire faillite, quelle propor° fait réellement faillite</li>
+<li>recall : parmi toutes les entreprises qui font réellement faillite, quelle propo° le modèle parvient à détecter</li>
+<li>F1-score = moyenne “harmonique” de la précis° et du recall</li>
+<li>Roc-Auc : mesure la capacité du modèle à distinguer les ent. défaillantes des ents. non défaillantes –&gt; + c’est proche de 1 mieux c’est</li>
+</ul>
+<div id="0a6bd2d1" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb39"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a><span class="co">## 2.11. Validation croisée stratifiée</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="la-validation-croisée-permet-de-sélectionner-les-hyperparamètres-donc-nous-découpons-le-train-set-en-5-sous-échantillons-folds-le-modèle-est-entraîné-sur-4-folds-et-évalué-sur-le-fold-restant-et-ensuite-on-change-de-fold-de-validation-et-on-recommande-jusquà-ce-que-chaque-fold-ait-servi-1-fois-à-la-validation-et-ensuite-on-calcule-la-performance-moyenne" class="level3">
+<h3 class="anchored" data-anchor-id="la-validation-croisée-permet-de-sélectionner-les-hyperparamètres-donc-nous-découpons-le-train-set-en-5-sous-échantillons-folds-le-modèle-est-entraîné-sur-4-folds-et-évalué-sur-le-fold-restant-et-ensuite-on-change-de-fold-de-validation-et-on-recommande-jusquà-ce-que-chaque-fold-ait-servi-1-fois-à-la-validation-et-ensuite-on-calcule-la-performance-moyenne">La validation croisée permet de sélectionner les hyperparamètres, donc nous découpons le train set en 5 sous-échantillons (folds) –&gt; le modèle est entraîné sur 4 folds, et évalué sur le fold restant et ensuite on change de fold de validation, et on recommande jusqu’à ce que chaque fold ait servi 1 fois à la validation et ensuite on calcule la performance moyenne</h3>
+</section>
+<section id="nous-stratifions-car-sinon-certains-folds-pourraient-contenir-bcp---dentreprises-défaillantes-que-dautres-ce-qui-rendrait-les-résultats-instables." class="level3">
+<h3 class="anchored" data-anchor-id="nous-stratifions-car-sinon-certains-folds-pourraient-contenir-bcp---dentreprises-défaillantes-que-dautres-ce-qui-rendrait-les-résultats-instables.">Nous stratifions, car sinon certains folds pourraient contenir bcp - d’entreprises défaillantes que d’autres, ce qui rendrait les résultats + instables.</h3>
+<div id="1e83c233" class="cell" data-execution_count="25">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb40"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.model_selection <span class="im">import</span> StratifiedKFold</span>
+<span id="cb40-2"><a href="#cb40-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>cv <span class="op">=</span> StratifiedKFold(n_splits<span class="op">=</span><span class="dv">5</span>, shuffle<span class="op">=</span><span class="va">True</span>, random_state<span class="op">=</span><span class="dv">42</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+<section id="sauvegarde-du-dataset-pour-que-tout-le-monde-ait-les-mêmes" class="level3">
+<h3 class="anchored" data-anchor-id="sauvegarde-du-dataset-pour-que-tout-le-monde-ait-les-mêmes">SAUVEGARDE DU DATASET (pour que tout le monde ait les mêmes)</h3>
+<div id="2d54fdad" class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>train <span class="op">=</span> pd.concat([X_train, y_train], axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>test <span class="op">=</span> pd.concat([X_test, y_test], axis<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb41-4"><a href="#cb41-4" aria-hidden="true" tabindex="-1"></a>train.to_csv(<span class="st">"Data/train.csv"</span>, index<span class="op">=</span><span class="va">False</span>)</span>
+<span id="cb41-5"><a href="#cb41-5" aria-hidden="true" tabindex="-1"></a>test.to_csv(<span class="st">"Data/test.csv"</span>, index<span class="op">=</span><span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+</section>
+</section>
+</section>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
